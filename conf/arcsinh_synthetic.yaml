@@ -1,0 +1,12 @@
+defaults:
+  - config
+  - _self_
+setups: [normalized, original_over_b, original]
+train:
+  optimizer: adam
+model:
+  arcsinh: true
+plot:
+  render: false
+wandb:
+  experiment: arcsinh_synthetic_adam

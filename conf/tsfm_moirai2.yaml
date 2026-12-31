@@ -1,0 +1,28 @@
+defaults:
+  - tsfm_base
+  - _self_
+model: moirai2
+condition: moirai2_normalized
+output_dir: outputs/tsfm/moirai2/seed${seed}_${condition}_natural
+hydra:
+  run:
+    dir: ${output_dir}
+moirai2:
+  context_length: 512
+  predict_horizon: 64
+  patch_size: 16
+  d_model: 384
+  d_ff: 1024
+  num_layers: 6
+  max_seq_len: 512
+  attn_dropout_p: 0.1
+  dropout_p: 0.1
+  scaling: true
+  quantile_levels: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  grad_clip_norm: 1.0
+  zero_unobserved_input: false
+train:
+  steps: 500000
+  batch_size: 512
+wandb:
+  experiment: gifteval_moirai2

@@ -1,0 +1,76 @@
+defaults:
+  - _self_
+model: timesfm
+checkpoint: ???
+device: cuda
+seed: 0
+output_dir: outputs/eval
+batch_size: 256
+run_dir: null
+condition: null
+global_norm: false
+modes: [native]
+save_forecasts: true
+suites: [m1, m3, tourism, m4, gifteval, favorita]
+roots:
+  monash: data/monash_eval
+  m4: data/m4_official
+  gifteval: data/gift-eval
+  corpus: data/giftevalpretrain_full
+rolling:
+  horizon: 32
+  stride: 8
+  n_windows: 6
+  max_series_per_subset: 200
+window_index:
+  context_length: 512
+  prediction_length: 128
+timesfm:
+  config_size: 50m
+  objective: mse
+  grad_clip_norm: 1.0
+chronos2:
+  context_length: 512
+  prediction_length: 128
+  patch_size: 16
+  d_model: 512
+  d_kv: 64
+  d_ff: 1024
+  num_layers: 6
+  num_heads: 8
+  dropout_rate: 0.0
+  initializer_factor: 0.05
+  quantiles: [0.01, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
+  use_arcsinh: true
+  grad_clip_norm: 1.0
+moirai2:
+  context_length: 512
+  predict_horizon: 64
+  patch_size: 16
+  d_model: 384
+  d_ff: 1024
+  num_layers: 6
+  max_seq_len: 576
+  attn_dropout_p: 0.0
+  dropout_p: 0.0
+  scaling: true
+  quantile_levels: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  grad_clip_norm: 1.0
+patchtst:
+  context_length: 512
+  prediction_length: 128
+  patch_len: 16
+  stride: 8
+  encoder_layers: 3
+  n_heads: 16
+  hidden_size: 128
+  linear_hidden_size: 256
+  dropout: 0.2
+  fc_dropout: 0.2
+  head_dropout: 0.0
+  attn_dropout: 0.0
+  eps: 1.0e-5
+  grad_clip_norm: 1.0
+hydra:
+  run:
+    dir: ${output_dir}

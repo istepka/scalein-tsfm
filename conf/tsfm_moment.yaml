@@ -1,0 +1,32 @@
+defaults:
+  - tsfm_base
+  - _self_
+model: moment
+condition: moment_original
+output_dir: outputs/tsfm/moment/seed${seed}_${condition}_natural
+hydra:
+  run:
+    dir: ${output_dir}
+corpus:
+  root: data/giftevalpretrain_full
+  exclude: []
+window_index:
+  min_context_length: null
+  min_prediction_length: null
+  cache_path: outputs/moment_windows.parquet
+moment:
+  context_length: 512
+  patch_len: 8
+  d_model: 768
+  t5_num_layers: 12
+  t5_num_heads: 12
+  t5_d_ff: 2048
+  t5_d_kv: 64
+  mask_ratio: 0.3
+  dropout: 0.1
+  grad_clip_norm: 1.0
+train:
+  steps: 60000
+  batch_size: 512
+wandb:
+  experiment: gifteval_moment

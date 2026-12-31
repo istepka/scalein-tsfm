@@ -1,0 +1,18 @@
+defaults:
+  - tsfm_base
+  - _self_
+model: timesfm
+condition: timesfm_native_original
+output_dir: outputs/tsfm/timesfm/seed${seed}_${condition}_natural
+hydra:
+  run:
+    dir: ${output_dir}
+timesfm:
+  config_size: 50m
+  grad_clip_norm: 1.0
+  objective: mse
+train:
+  steps: 500000
+  batch_size: 512
+wandb:
+  experiment: gifteval_timesfm

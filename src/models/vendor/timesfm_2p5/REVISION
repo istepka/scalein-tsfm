@@ -1,0 +1,63 @@
+source_repo: https://github.com/google-research/timesfm
+path: src/timesfm/
+pinned_commit: 3dae50b20d7a724981e8ea36cda75578f80dd2dc
+license: Apache License 2.0 (Copyright 2025 Google LLC)
+vendored_files:
+  - configs.py -> configs.py
+  - torch/normalization.py -> normalization.py
+  - torch/util.py -> util.py
+  - torch/dense.py -> dense.py
+  - torch/transformer.py -> transformer.py
+  - timesfm_2p5/timesfm_2p5_base.py -> timesfm_2p5_base.py (trimmed, see below)
+  - timesfm_2p5/timesfm_2p5_torch.py -> timesfm_2p5_torch.py (trimmed, see below)
+notes: >
+  Google's own PyTorch implementation of TimesFM 2.5 (decoder-only, causal,
+  input patch length 32, output patch length 128, RoPE attention with RMS
+  qk-norm and fused qkv, per-patch causal expanding-window reversible
+  instance normalization via util.update_running_stats and util.revin).
+  This replaces the previously vendored TimesFM-1.0 port. It is not used
+  with Google's released 2.5 checkpoint weights; this project builds reduced
+  (~17.7M smoke-test and ~49.6M primary-run) configs and trains them from a
+  random initialization on GiftEvalPretrain, matching the from-scratch
+  pattern used by the other TSFM adapters here.
+
+  The headline difference from the vendored 1.0 port, and the reason for the
+  swap, is the normalization statistic. TimesFM 1.0 scaled the whole context
+  by the mean and standard deviation of the first input patch. TimesFM 2.5
+  accumulates masked running (Welford) statistics patch by patch, so patch i
+  is normalized by the statistics of every valid point up to and including
+  itself.
+
+  Intentional deviations from upstream, applied uniformly:
+
+  1. Upstream lays these files out across two packages (timesfm.configs,
+     timesfm.torch.*, timesfm.timesfm_2p5.*). They are flattened into this
+     one package and the corresponding relative imports were rewritten
+     (`from .. import configs` -> `from . import configs`, and
+     `from ..torch import dense, transformer, util` ->
+     `from . import dense, timesfm_2p5_base, transformer, util`). No other
+     change to configs.py, normalization.py, util.py, dense.py or
+     transformer.py, which are otherwise byte-for-byte upstream.
+
+  Additional deviations, scoped to individual files:
+
+  - timesfm_2p5_base.py: kept only TimesFM_2p5_200M_Definition and the
+    config aliases it needs. Dropped the TimesFM_2p5 abstract base class
+    (the forecast API surface: covariates, XReg fitting, ForecastConfig
+    plumbing, compiled decode) and the strip_leading_nans /
+    linear_interpolation preprocessing helpers. None of it is reachable from
+    a from-scratch training run, and dropping it removes the numpy,
+    collections and typing imports.
+  - timesfm_2p5_torch.py: kept only TimesFM_2p5_200M_torch_module, including
+    its `decode` method, which src/models/timesfm.py pins the adapter's
+    normalization against. Dropped that class's `load_checkpoint` (loads
+    Google's released safetensors weights) and `forecast_naive` methods, and
+    the TimesFM_2p5_200M_torch PyTorchModelHubMixin wrapper below it.
+    Dropping them removes the huggingface_hub, safetensors, numpy, pathlib,
+    logging, math and os imports.
+
+  Note that TimesFM_2p5_200M_torch_module reads its dimensions from a
+  `config` CLASS attribute rather than a constructor argument. The adapter
+  subclasses it and shadows that with an instance attribute set before
+  super().__init__(), so the vendored file needs no change to support the
+  reduced configs.

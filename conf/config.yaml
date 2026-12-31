@@ -1,0 +1,89 @@
+seeds: [0, 1, 2, 3, 4]
+device: cpu
+output_dir: outputs/synthetic/${wandb.experiment}
+hydra:
+  run:
+    dir: ${output_dir}
+setups: [normalized, original, original_equalvar, original_gradmatch]
+data:
+  kind: synthetic
+  real_shape_path: data/real_shape_windows.npz
+  real_shape_key: windows
+  real_shape_val_fraction: 0.2
+  real_value_scale: 1.0
+  real_source_root: data/scale_swap
+  real_sources:
+    - name: electricity
+      path: ${data.real_source_root}/128_electricity.npz
+      key: data
+    - name: traffic
+      path: ${data.real_source_root}/128_traffic.npz
+      key: data
+    - name: solar_10_minutes
+      path: ${data.real_source_root}/128_solar_10_minutes.npz
+      key: data
+    - name: taxi_30min
+      path: ${data.real_source_root}/128_taxi_30min.npz
+      key: data
+    - name: wind_farms_without_missing
+      path: ${data.real_source_root}/128_wind_farms_without_missing.npz
+      key: data
+    - name: pedestrian_counts
+      path: ${data.real_source_root}/128_pedestrian_counts.npz
+      key: data
+    - name: kdd_cup_2018_without_missing
+      path: ${data.real_source_root}/128_kdd_cup_2018_without_missing.npz
+      key: data
+    - name: fred_md
+      path: ${data.real_source_root}/128_fred_md.npz
+      key: data
+  scale_assignment: [1.0, 1.0, 1.0, 1.0, 10.0, 10.0, 10.0, 10.0]
+  mean: 1.0
+  categories:
+    - {name: var1, freq: 1.0, phase: 0.0, scale: 1.4142135624}
+    - {name: var10, freq: 2.0, phase: 1.0471975512, scale: 4.4721359550}
+    - {name: var100, freq: 3.0, phase: 2.0943951024, scale: 14.1421356237}
+  cycle_length: 32
+  series_length: 2048
+  series_per_category: 8
+  regime_length: 256
+  series_scale_range: [1.0, 1000.0]
+  val_series_per_category: 4
+  val_windows_per_category: 512
+  context_length: 64
+  horizon: 16
+  equal_variance: false
+model:
+  patch_length: 8
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  dim_feedforward: 128
+  dropout: 0.0
+  norm_eps: 1.0e-5
+  arcsinh: false
+train:
+  steps: 30000
+  batch_size: 24
+  optimizer: sgd
+  lr: 1.0e-3
+  lr_adjusted: 1.0e-3
+  eval_schedule:
+    - {until: 200, every: 5}
+    - {until: 1000, every: 50}
+    - {until: 1000000, every: 1000}
+  grad_norm_match: false
+  forecast_schedule:
+    - {until: 1000, every: 200}
+    - {until: 10000, every: 1000}
+    - {until: 1000000, every: 10000}
+  forecast_columns: [0, 10, 50, 100, 500, 30000]
+plot:
+  render: true
+  band: std
+  linear_xlim: [200, 500, 2000]
+wandb:
+  entity: scalein
+  project: loss_space_comparison
+  mode: disabled
+  experiment: var_1_10_100

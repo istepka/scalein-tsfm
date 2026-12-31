@@ -1,0 +1,14 @@
+defaults:
+  - config
+  - _self_
+data:
+  kind: regime_switching
+  series_length: 6144
+  regime_length: 256
+  series_scale_range: [1.0, 1000.0]
+  categories:
+    - {name: f1_var1, freq: 1.0, phase: 0.0, scale: 1.4142135624}
+    - {name: f2_var10, freq: 2.0, phase: 1.0471975512, scale: 4.4721359550}
+    - {name: f3_var100, freq: 3.0, phase: 2.0943951024, scale: 14.1421356237}
+wandb:
+  experiment: regime_switching_sgd

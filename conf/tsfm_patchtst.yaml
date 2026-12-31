@@ -1,0 +1,29 @@
+defaults:
+  - tsfm_base
+  - _self_
+model: patchtst
+condition: patchtst_original
+output_dir: outputs/tsfm/patchtst/seed${seed}_${condition}_natural
+hydra:
+  run:
+    dir: ${output_dir}
+patchtst:
+  context_length: 512
+  prediction_length: 128
+  patch_len: 16
+  stride: 8
+  encoder_layers: 3
+  n_heads: 16
+  hidden_size: 128
+  linear_hidden_size: 256
+  dropout: 0.2
+  fc_dropout: 0.2
+  head_dropout: 0.0
+  attn_dropout: 0.0
+  eps: 1.0e-5
+  grad_clip_norm: 1.0
+train:
+  steps: 500000
+  batch_size: 512
+wandb:
+  experiment: gifteval_patchtst

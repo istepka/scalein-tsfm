@@ -1,0 +1,50 @@
+device: cpu
+experiment_kind: natural_mixture
+scale_assignment: null
+scale_b_low: 1.0
+scale_b_high: 10.0
+seed: 0
+global_norm: false
+corpus:
+  root: data/giftevalpretrain_trainsplit
+  datasets: null
+  exclude:
+    - m1_yearly
+    - m1_quarterly
+    - m1_monthly
+    - monash_m3_yearly
+    - monash_m3_quarterly
+    - monash_m3_monthly
+    - monash_m3_other
+    - tourism_yearly
+    - tourism_quarterly
+    - tourism_monthly
+    - favorita_sales
+    - favorita_transactions
+window_index:
+  context_length: 512
+  prediction_length: 128
+  stride: 512
+  val_series_fraction: 0.1
+  min_valid_fraction: 0.9
+  base_seed: 0
+  max_windows_per_series: null
+  min_context_length: 64
+  min_prediction_length: 8
+  cache_path: outputs/windows.parquet
+dataset_weights: null
+train:
+  schedule_steps: null
+  lr: 1.0e-4
+  optimizer: adamw
+  deterministic: true
+  schedule_seed: 0
+  eval_every: 250
+  eval_batches: 50
+  eval_windows_per_dataset: 64
+  checkpoint_every: 10000
+  resume_from: null
+wandb:
+  entity: scalein
+  project: tsfm_pretraining
+  mode: disabled
