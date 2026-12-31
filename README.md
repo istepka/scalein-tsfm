@@ -126,9 +126,7 @@ in `summary.csv`, and reference scores in `baselines.csv`.
 
 ## License
 
-ScaleIn uses the [MIT License](LICENSE). The vendored
-[MOMENT](src/models/vendor/moment/LICENSE), [Moirai](src/models/vendor/moirai2/LICENSE.txt)
-and [TimesFM](src/models/vendor/timesfm_2p5/LICENSE) code retains its upstream terms.
+[MIT License](LICENSE)
 
 # Citation
 ICLR 2027
