@@ -1,6 +1,19 @@
 # Scale-Invariant Training for Time Series Foundation Models
 
-Ignacy Stępka, Willa Potosnak, Kin G. Olivares, Artur Dubrawski
+<p align="center">
+  <img src="assets/overview.png" width="920" alt="Figure 2. ScaleCon undoes scaling before computing the loss. ScaleIn computes the loss on normalized targets and undoes scaling only at inference.">
+</p>
+<p align="center">
+  Ignacy Stępka<sup>1</sup>, Willa Potosnak<sup>1,2</sup>,
+  Kin G. Olivares<sup>2,3</sup>, Artur Dubrawski<sup>1</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup> Carnegie Mellon University &nbsp; · &nbsp;
+  <sup>2</sup> Amazon<sup>∗</sup> &nbsp; · &nbsp;
+  <sup>3</sup> Nixtla
+</p>
+
 
 [Paper](https://arxiv.org/abs/2610.07324v3) · [Reproducibility](#reproducibility) · [Citation](#citation)
 
@@ -139,3 +152,9 @@ FMTS Workshop @ NeurIPS 2026
   booktitle = {Workshop on Foundation Models for Temporal Systems From Forecasting to World Modeling at The Fourieth Annual Conference on Neural Information Processing Systems}
 }
 ```
+
+---
+
+<p align="center">
+  <sub>*The code in this repository is not affiliated with Amazon.</sub>
+</p>
